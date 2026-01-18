@@ -1,0 +1,46 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    freopen("shell.in", "r", stdin);
+    freopen("shell.out", "w", stdout);
+    ios::sync_with_stdio(0);
+    cin.tie(0);
+
+    int N;
+    int ans = 0;
+    cin >> N;
+    vector<array<int, 3>> v1;
+    for (int i = 0; i < N; i++) {
+        int a, b, g;
+        cin >> a >> b >> g;
+
+        array<int, 3> arr = {{a - 1, b - 1, g - 1}};
+
+        v1.push_back(arr);
+    }
+
+
+
+    for (int i = 0; i < 3; i++) {
+        array<int, 3> game = {0, 0, 0};
+        int ahoy = 0;
+        game[i] = 1;
+
+        vector<array<int, 3>> v2 = v1;
+
+        for (array<int, 3> y : v2) {
+            int temp = game[y[0]];
+            game[y[0]] = game[y[1]];
+            game[y[1]] = temp;
+
+            if (game[y[2]] == 1) {
+                ahoy++;
+            }
+        }
+        if (ahoy > ans) {
+            ans = ahoy;
+        }
+    }
+    cout << ans;
+}
