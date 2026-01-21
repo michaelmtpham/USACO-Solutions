@@ -1,0 +1,49 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<int> speedLimits;
+vector<int> realSpeeds;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    freopen("speeding.in", "r", stdin);
+    freopen("speeding.out", "w", stdout);
+
+    int N, M;
+    cin >> N >> M;
+
+    for (int i = 0; i < N; i++) {
+        int x, y;
+        cin >> x >> y;
+        for (int j = 0; j < x; j++) {
+            speedLimits.push_back(y);
+        }
+    }
+    for (int i = 0; i < M; i++) {
+        int x, y;
+        cin >> x >> y;
+        for (int j = 0; j < x; j++) {
+            realSpeeds.push_back(y);
+        }
+    }
+
+    int p = 0;
+
+    for (int i = 0; i < 100; i++) {
+        if (realSpeeds[i] > speedLimits[i]) {
+            if (realSpeeds[i] - speedLimits[i] > p) {
+                p = realSpeeds[i] - speedLimits[i];
+            }
+        }
+    }
+
+    cout << p;
+}
+
+
+
+/*
+freopen("speeding.in", "r", stdin);
+freopen("speeding.out", "w", stdout);
+ */
