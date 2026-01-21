@@ -1,0 +1,31 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    freopen("cowsignal.in", "r", stdin);
+    freopen("cowsignal.out", "w", stdout);
+    ios::sync_with_stdio(0);
+    cin.tie(0);
+
+    int M, N, K;
+    char character;
+
+    cin >> M >> N >> K;
+    vector<char> characters(0);
+
+    for (int i = 0; i < M; i++) {
+        for (int j = 0; j < N; j++) {
+            cin >> character;
+            characters.push_back(character);
+        }
+        for (int k = 0; k < K; k++) {
+            for (char c : characters) {
+                for (int p = 0; p < K; p++) {
+                    cout << c;
+                }
+            }
+            cout << "\n";
+        }
+        characters.clear();
+    }
+}
